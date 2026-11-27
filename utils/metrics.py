@@ -78,7 +78,9 @@ def ap_per_class(tp, conf, pred_cls, target_cls, v5_metric=False, plot=False, sa
     return p[:, i], r[:, i], ap, f1[:, i], unique_classes.astype('int32')
 
 
-def compute_ap(recall, precision, v5_metric=False):
+def compute_ap(
+    recall: np.ndarray, precision: np.ndarray, v5_metric: bool = False
+) -> tuple[float, np.ndarray, np.ndarray]:
     """ Compute the average precision, given the recall and precision curves
     # Arguments
         recall:    The recall curve (list)
