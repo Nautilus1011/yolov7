@@ -1,0 +1,57 @@
+[project]
+name = "yolov7"
+version = "0.1.0"
+description = "YOLOv7 (official implementation) with uv-based environment, type hints and pytest tests"
+readme = "README.md"
+license = { file = "LICENSE.md" }
+requires-python = ">=3.10,<3.11"
+dependencies = [
+    # Base
+    "matplotlib>=3.2.2",
+    "numpy>=1.18.5,<1.24.0", # np.int などの旧エイリアスを使う箇所があるため 1.24 未満に固定
+    "opencv-python>=4.1.1",
+    "Pillow>=7.1.2",
+    "PyYAML>=5.3.1",
+    "requests>=2.23.0",
+    "scipy>=1.4.1",
+    "torch>=2.0,<2.6", # 2.6 以降は torch.load の既定が weights_only=True になり、公開済みの重みを読めない
+    "torchvision>=0.15,<0.21",
+    "tqdm>=4.41.0",
+    "protobuf<4.21.3",
+    # Logging
+    "tensorboard>=2.4.1",
+    # Plotting
+    "pandas>=1.1.4",
+    "seaborn>=0.11.0",
+    # Extras
+    "psutil",
+    "thop",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = [
+    # 外部ライブラリが出す警告（このリポジトリのコードとは無関係）
+    "ignore:distutils Version classes are deprecated:DeprecationWarning:thop",
+    "ignore:torch.meshgrid:UserWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+# 既存コードは整形対象にせず、追加したテストコードだけに適用する
+include = ["tests/**/*.py"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
