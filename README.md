@@ -13,6 +13,36 @@ Implementation of paper - [YOLOv7: Trainable bag-of-freebies sets new state-of-t
     </a>
 </div>
 
+## このフォークについて（About this fork）
+
+[![tests](https://github.com/Nautilus1011/yolov7/actions/workflows/tests.yml/badge.svg)](https://github.com/Nautilus1011/yolov7/actions/workflows/tests.yml)
+
+東京農工大学「人工知能応用特論Ⅰ」の期末レポートとして、[公式の YOLOv7 実装](https://github.com/WongKinYiu/yolov7)（コミット `a207844`）に開発環境とテストを整備したフォークです。
+モデルや学習・推論の処理は変更していません。
+
+| 改善点 | 内容 |
+| :-- | :-- |
+| uv による環境管理 | `requirements.txt` を `pyproject.toml` と `uv.lock` に移行し、`uv sync` だけで同じ環境を再現できるようにした |
+| pytest によるテスト | `tests/` を追加。座標変換・IoU・NMS・AP 計算・モデルの出力形状を、データセット・学習済み重み・GPU なしで確認する（29 件、数秒で完了） |
+| 型ヒント | テスト対象の関数（`xyxy2xywh` / `xywh2xyxy` / `bbox_iou` / `box_iou` / `non_max_suppression` / `compute_ap`）の引数と戻り値に型を付けた |
+| Ruff | 追加したテストコードに lint とフォーマットを適用 |
+| GitHub Actions | push と pull request のたびに Ruff と pytest を自動実行 |
+
+依存関係のバージョンについて:
+- `numpy<1.24`：一部のコードが `np.int` などの削除済みエイリアスを使っているため
+- `torch<2.6`：2.6 以降は `torch.load` の既定が `weights_only=True` になり、公開されている学習済み重みを読み込めないため
+
+### 環境構築とテストの実行
+
+```shell
+# uv のインストール: https://docs.astral.sh/uv/getting-started/installation/
+uv sync                 # Python 3.10 と依存ライブラリを .venv にインストール
+uv run pytest           # テストを実行
+uv run ruff check .     # lint（対象は tests/ のみ）
+```
+
+学習・推論のコマンドは、以下の公式の説明の `python` を `uv run python` に置き換えれば同じように実行できます。
+
 ## Web Demo
 
 - Integrated into [Huggingface Spaces 🤗](https://huggingface.co/spaces/akhaliq/yolov7) using Gradio. Try out the Web Demo [![Hugging Face Spaces](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Spaces-blue)](https://huggingface.co/spaces/akhaliq/yolov7)
